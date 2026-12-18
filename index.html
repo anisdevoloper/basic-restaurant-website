@@ -250,15 +250,15 @@ body{padding-top:79px}
 .nav-links a{width:100%;text-align:center;padding:12px 4px}
 }
 </style>
-<style>/* rashnabilash mobile header like mezban */
+<style>/* রসনাবিলাস mobile header: hamburger বামে, তারপর লোগো, ভাষা আগের জায়গায় ডানে; কার্ট আইকন ও নিচের কল/অর্ডার বার নেই */
 @media(max-width:900px){
 .cart-btn{display:none!important}
 .action-bar{display:none!important}
 body{padding-bottom:0!important}
 .wa-float{bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
-.nav .logo{order:1;margin-right:auto}
-.nav .menu-toggle{order:2}
-.nav .lang-toggle{order:3}
+.nav .menu-toggle{order:1}
+.nav .logo{order:2;margin-right:0}
+.nav .lang-toggle{order:3;margin-left:auto}
 }
 </style>
 </head>
@@ -289,7 +289,7 @@ body{padding-bottom:0!important}
   <section class="hero" id="home">
     <div class="wrap hero-grid">
       <div>
-        <span class="open-badge"><i></i><span>এখন খোলা আছে · রাত <span class="num">১১</span>টা পর্যন্ত</span></span>
+        <span class="open-badge"><i id="openDot"></i><span id="openBadgeText">প্রতিদিন সকাল ১১টা – রাত ১১টা</span></span>
         <h1>গরম কাচ্চি, মোরগ পোলাও আর <span>মনের মতো আড্ডা</span></h1>
         <p class="lead">প্রতিদিন তাজা উপকরণে রান্না করা ঐতিহ্যবাহী বাংলা খাবার। পরিবার নিয়ে বসে খান, অথবা অনলাইনে অর্ডার করে বাসায় নিয়ে যান।</p>
         <div class="hero-cta">
@@ -761,9 +761,36 @@ function setLang(lang) {
   btnEn.classList.toggle('active', en);
   btnBn.setAttribute('aria-pressed', en ? 'false' : 'true');
   btnEn.setAttribute('aria-pressed', en ? 'true' : 'false');
+  updateOpenBadge();
 }
 btnBn.addEventListener('click', function () { setLang('bn'); });
 btnEn.addEventListener('click', function () { setLang('en'); });
+
+/* খোলা/বন্ধ অবস্থা — সাইটে লেখা সময় অনুযায়ী: প্রতিদিন সকাল ১১টা–রাত ১১টা, শুক্রবার দুপুর ১টা থেকে */
+function updateOpenBadge() {
+  var el = document.getElementById('openBadgeText');
+  var dot = document.getElementById('openDot');
+  if (!el) return;
+  var now = new Date(), day = now.getDay(), h = now.getHours();
+  var openHour = (day === 5) ? 13 : 11; /* শুক্রবার দুপুর ১টা, অন্য দিন সকাল ১১টা */
+  var isOpen = h >= openHour && h < 23;
+  var en = LANG === 'en';
+  if (isOpen) {
+    el.textContent = en ? 'Open now · until 11 PM' : 'এখন খোলা আছে · রাত ১১টা পর্যন্ত';
+  } else if (h < openHour) {
+    el.textContent = en
+      ? 'Closed now · opens today at ' + (openHour === 13 ? '1 PM' : '11 AM')
+      : 'এখন বন্ধ · আজ ' + (openHour === 13 ? 'দুপুর ১টায়' : 'সকাল ১১টায়') + ' খুলবে';
+  } else {
+    var tomorrowFriday = ((day + 1) % 7) === 5;
+    el.textContent = en
+      ? 'Closed now · opens tomorrow at ' + (tomorrowFriday ? '1 PM' : '11 AM')
+      : 'এখন বন্ধ · কাল ' + (tomorrowFriday ? 'দুপুর ১টায়' : 'সকাল ১১টায়') + ' খুলবে';
+  }
+  if (dot) dot.style.background = isOpen ? '#4ade80' : '#f87171';
+}
+updateOpenBadge();
+setInterval(updateOpenBadge, 60000);
 </script>
 <script>/* menu auto-close on select */
 document.querySelectorAll('nav a, .nav-links a, .mobile-nav a').forEach(function(a){
