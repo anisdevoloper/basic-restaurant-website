@@ -73,9 +73,10 @@ section[id]{scroll-margin-top:80px}
 .lang-toggle button.active{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#241503}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold-2);outline-offset:2px}
 @media(max-width:900px){
-  .menu-toggle{display:block;width:40px;height:40px;flex:none}
+  .logo{order:1}
+  .menu-toggle{display:block;width:40px;height:40px;flex:none;order:2;margin-left:auto}
   .nav{gap:7px}
-  .lang-toggle{margin-left:auto}
+  .lang-toggle{order:3;margin-left:0}
   .lang-toggle button{padding:6px 9px;font-size:13px;min-height:36px}
   .logo{gap:8px}
   .logo b{font-size:17px;white-space:nowrap}
@@ -83,8 +84,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   .logo-mark svg{width:18px;height:18px}
   .logo small{display:none}
   .nav .btn{display:none}
-  .cart-btn{padding:7px 9px;gap:6px;min-height:40px}
-  .cart-btn .cart-word{display:none}
+  .cart-btn{display:none}
   .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--dark);flex-direction:column;gap:0;padding:8px 20px 16px;border-bottom:1px solid var(--line-dark)}
   .nav-links.open{display:flex}
   .nav-links a{padding:12px 4px;border-bottom:1px solid var(--line-dark)}
